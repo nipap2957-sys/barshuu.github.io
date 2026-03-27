@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title><style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+.section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+img {
+  width: 250px;
+  border-radius: 15px;
+}
+</style></head><body><div id="lock">
+  <h2>Enter Password 💔</h2>
+  <input type="password" id="pass">
+  <button onclick="check()">Enter</button>
+</div><div id="content" style="display:none"><div class="section">
+  <img src="YOUR_IMAGE_LINK">
+  <p>The day I saw you… everything changed.</p>
+</div><div class="section">
+  <img src="YOUR_IMAGE_LINK">
+  <p>You never knew… but I was falling.</p>
+</div><div class="section">
+  <p>And maybe… you’ll never know 💔</p>
+</div></div><script>
+function check() {
+  if(document.getElementById("pass").value === "hername") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("content").style.display = "block";
+  } else {
+    alert("Wrong password...");
+  }
+}
+
+let sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+  sections.forEach(sec => {
+    let top = window.scrollY;
+    let offset = sec.offsetTop - 400;
+
+    if(top > offset) {
+      sec.classList.add('show');
+    }
+  });
+});
+</script></body>
+</html>
